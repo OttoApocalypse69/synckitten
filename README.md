@@ -27,32 +27,74 @@ A super cute, kawaii word-by-word lyrics alignment studio powered by Whisper and
 
 ---
 
-## 🛠️ Installation & Run
+## 🛠️ Windows Installation Guide
 
-### Prerequisites
-*   Python 3.8+
-*   Node.js (for frontend Vite server)
-*   FFmpeg (installed and added to your system PATH)
+Follow these step-by-step instructions to get everything set up on your machine!
 
-### Quick Start
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/OttoApocalypse69/synckitten.git
-    cd synckitten
-    ```
-2.  Set up the Python Virtual Environment:
-    ```bash
-    python -m venv .venv
-    ```
-3.  Launch the application using our automated runner:
-    ```bash
-    .venv\Scripts\python.exe run_app.py
-    ```
-    This script will:
-    *   Check and install required Python packages (`fastapi`, `uvicorn`, `yt-dlp`, etc.).
-    *   Launch the FastAPI backend server on [http://127.0.0.1:8000](http://127.0.0.1:8000).
-    *   Launch the Vite frontend server on [http://localhost:5173](http://localhost:5173).
-    *   Automatically open the web app in your browser.
+### Step 1: Install Git 🐙
+1. Download the installer from the [official Git Website](https://git-scm.com/download/win).
+2. Run the installer and click **Next** through the setup (default settings are perfect).
+3. Open your terminal (PowerShell or Command Prompt) and verify it's working:
+   ```bash
+   git --version
+   ```
+
+### Step 2: Install Python 🐍
+1. Download Python 3.11 (recommended) from the [Python Downloads Page](https://www.python.org/downloads/).
+2. **CRITICAL STEP**: When running the installer, make sure to check the box that says **"Add Python to PATH"** at the bottom of the window before clicking Install.
+3. Verify Python is installed correctly:
+   ```bash
+   python --version
+   pip --version
+   ```
+
+### Step 3: Install Node.js 🟢
+1. Download the LTS installer from the [Node.js Official Site](https://nodejs.org/).
+2. Run the installer and click through the setup.
+3. Verify Node.js and npm are working:
+   ```bash
+   node -v
+   npm -v
+   ```
+
+### Step 4: Install FFmpeg 🎬
+Whisper and audio extraction require FFmpeg to read audio files.
+1. Open PowerShell **as Administrator** and run this command:
+   ```powershell
+   winget install Gyan.FFmpeg
+   ```
+   *(Or download the build from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) and add its `bin` folder manually to your Windows System Environment Variables `PATH`).*
+2. Close and reopen your terminal, then verify it is recognized:
+   ```bash
+   ffmpeg -version
+   ```
+
+---
+
+## 🚀 Running the Studio
+
+Once all prerequisites are installed, clone and run the app:
+
+1. **Clone the Repo**:
+   ```bash
+   git clone https://github.com/OttoApocalypse69/synckitten.git
+   cd synckitten
+   ```
+
+2. **Initialize Python Virtual Env**:
+   ```bash
+   python -m venv .venv
+   ```
+
+3. **Run the App**:
+   ```bash
+   .venv\Scripts\python.exe run_app.py
+   ```
+   This will:
+   * Automatically check and install required Python packages (`fastapi`, `uvicorn`, `yt-dlp`, `stable-whisper`, `torch-directml`).
+   * Start the Backend API server on [http://127.0.0.1:8000](http://127.0.0.1:8000).
+   * Install Node modules and start the Vite frontend on [http://localhost:5173](http://localhost:5173).
+   * Automatically open the SyncKitten workspace in your web browser!
 
 ---
 
