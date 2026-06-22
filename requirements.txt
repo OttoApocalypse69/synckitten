@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+yt-dlp
+pydantic
+stable-whisper
+torch-directml
+torch

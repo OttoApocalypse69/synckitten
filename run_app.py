@@ -47,8 +47,8 @@ if __name__ == "__main__":
     # Check that python requirements are installed, or install them
     venv_pip = os.path.join(".venv", "Scripts", "pip.exe")
     if os.path.exists(venv_pip):
-        print("🐾 Checking backend package requirements (FastAPI, uvicorn, yt-dlp)...")
-        subprocess.run([venv_pip, "install", "fastapi", "uvicorn", "yt-dlp", "pydantic"], stdout=subprocess.DEVNULL)
+        print("🐾 Checking backend package requirements from requirements.txt...")
+        subprocess.run([venv_pip, "install", "-r", "requirements.txt", "--quiet"])
 
     # Start servers in threads
     backend_thread = threading.Thread(target=run_backend, daemon=True)
