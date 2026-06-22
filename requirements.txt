@@ -2,6 +2,6 @@ fastapi
 uvicorn
 yt-dlp
 pydantic
-stable-whisper
+stable-ts
 torch-directml
 torch
