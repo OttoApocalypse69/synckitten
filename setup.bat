@@ -12,17 +12,52 @@ cd /d "%~dp0"
 
 :: 1. Check for Python
 echo [INFO] Checking for Python...
-python --version >nul 2>nul
-if %errorlevel% neq 0 (
-    echo [ERROR] Python was not found!
-    echo Please install Python 3.11/3.12 and make sure to check "Add Python to PATH" during setup.
-    echo Download from: https://www.python.org/downloads/
-    echo.
-    pause
-    exit /b 1
+set "PYTHON_CMD="
+
+:: Try to find a compatible Python version (3.8 to 3.12)
+py -3.12 -V >nul 2>nul
+if !errorlevel! equ 0 (
+    set "PYTHON_CMD=py -3.12"
+    goto python_found
 )
-echo [OK] Python found!
+
+py -3.11 -V >nul 2>nul
+if !errorlevel! equ 0 (
+    set "PYTHON_CMD=py -3.11"
+    goto python_found
+)
+
+py -3.10 -V >nul 2>nul
+if !errorlevel! equ 0 (
+    set "PYTHON_CMD=py -3.10"
+    goto python_found
+)
+
+python -V >nul 2>nul
+if !errorlevel! equ 0 (
+    python -c "import sys; sys.exit(0 if (3, 8) <= sys.version_info < (3, 13) else 1)" >nul 2>nul
+    if !errorlevel! equ 0 (
+        set "PYTHON_CMD=python"
+        goto python_found
+    )
+)
+
+:: If we reached here, no compatible version was found
+echo [ERROR] No compatible Python version (3.8 - 3.12) was found on your system!
+echo PyTorch and torch-directml do not support Python 3.13+ or 3.7- yet.
 echo.
+echo Please install Python 3.11 or 3.12 (64-bit) from:
+echo https://www.python.org/downloads/
+echo (Make sure to check "Add Python to PATH" during setup)
+echo.
+pause
+exit /b 1
+
+:python_found
+for /f "delims=" %%i in ('!PYTHON_CMD! -V') do set "PY_VER=%%i"
+echo [OK] Found compatible Python: !PY_VER! [using cmd: !PYTHON_CMD!]
+echo.
+
 
 :: 2. Check for Git
 echo [INFO] Checking for Git...
@@ -74,10 +109,30 @@ if %errorlevel% neq 0 (
 echo.
 
 :: 5. Create Virtual Environment
-if not exist .venv (
+set "RECREATE_VENV=0"
+if exist .venv (
+    echo [INFO] Existing virtual environment [.venv] found. Checking compatibility...
+    .venv\Scripts\python.exe -c "import sys; sys.exit(0 if (3, 8) <= sys.version_info < (3, 13) else 1)" >nul 2>nul
+    if !errorlevel! neq 0 (
+        echo [WARN] The existing virtual environment is using an incompatible Python version.
+        echo [INFO] Recreating the virtual environment with compatible Python...
+        rmdir /s /q .venv >nul 2>nul
+        if exist .venv (
+            echo [ERROR] Could not delete the existing incompatible .venv directory.
+            echo Please close any programs or terminals using it, then run this script again.
+            pause
+            exit /b 1
+        )
+        set "RECREATE_VENV=1"
+    )
+) else (
+    set "RECREATE_VENV=1"
+)
+
+if "!RECREATE_VENV!"=="1" (
     echo [INFO] Creating Python virtual environment [.venv]...
-    python -m venv .venv
-    if %errorlevel% neq 0 (
+    !PYTHON_CMD! -m venv .venv
+    if !errorlevel! neq 0 (
         echo [ERROR] Failed to create virtual environment!
         pause
         exit /b 1
@@ -90,7 +145,7 @@ echo.
 echo [INFO] Installing/updating Python backend dependencies...
 .venv\Scripts\python.exe -m ensurepip --default-pip >nul 2>nul
 .venv\Scripts\python.exe -m pip install --upgrade pip --quiet
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt --pre
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to install Python dependencies!
     pause
