@@ -71,9 +71,9 @@ Whisper and audio extraction require FFmpeg to read audio files.
 
 ---
 
-## 🚀 Running the Studio
+## 🚀 Automatic Setup & Run
 
-Once all prerequisites are installed, clone and run the app:
+Once you clone the repository, you can set up the entire environment and launch the app with a single script:
 
 1. **Clone the Repo**:
    ```bash
@@ -81,20 +81,19 @@ Once all prerequisites are installed, clone and run the app:
    cd synckitten
    ```
 
-2. **Initialize Python Virtual Env**:
+2. **Run the Installer**:
+   Double-click **`setup.bat`** (or run it in terminal):
    ```bash
-   python -m venv .venv
-   ```
-
-3. **Run the App**:
-   ```bash
-   .venv\Scripts\python.exe run_app.py
+   setup.bat
    ```
    This will:
-   * Automatically check and install required Python packages (`fastapi`, `uvicorn`, `yt-dlp`, `stable-whisper`, `torch-directml`).
-   * Start the Backend API server on [http://127.0.0.1:8000](http://127.0.0.1:8000).
-   * Install Node modules and start the Vite frontend on [http://localhost:5173](http://localhost:5173).
-   * Automatically open the SyncKitten workspace in your web browser!
+   *   Verify Python, Git, and Node.js are installed.
+   *   Help you install FFmpeg via `winget` if missing.
+   *   Create the Python virtual environment (`.venv`) and install all backend requirements (`stable-whisper`, `torch-directml`, etc.).
+   *   Run `npm install` for frontend packages.
+   *   Launch the FastAPI and Vite servers, then automatically open the studio in your browser!
+
+*(Note: For subsequent launches, you can also just double-click `setup.bat` or run `.venv\Scripts\python.exe run_app.py` directly).*
 
 ---
 
