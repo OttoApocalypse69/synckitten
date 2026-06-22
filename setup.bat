@@ -146,10 +146,14 @@ echo [INFO] Installing/updating Python backend dependencies...
 .venv\Scripts\python.exe -m ensurepip --default-pip >nul 2>nul
 .venv\Scripts\python.exe -m pip install --upgrade pip --quiet
 .venv\Scripts\python.exe -m pip install -r requirements.txt --pre
-if %errorlevel% neq 0 (
-    echo [ERROR] Failed to install Python dependencies!
-    pause
-    exit /b 1
+if !errorlevel! neq 0 (
+    echo [WARN] Standard installation failed. Attempting reinstall with --no-cache-dir...
+    .venv\Scripts\python.exe -m pip install -r requirements.txt --pre --no-cache-dir
+    if !errorlevel! neq 0 (
+        echo [ERROR] Failed to install Python dependencies!
+        pause
+        exit /b 1
+    )
 )
 echo [OK] Backend dependencies installed successfully!
 echo.
